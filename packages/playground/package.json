@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "scripts": {
     "browser": "http-server browser --port 8080",
+    "deploy:speedrun": "tsx ./speedrun/deploy.ts",
     "c-to-wasm": "emcc code.c -o code.wasm -g -O3 -s STANDALONE_WASM --no-entry",
     "wasm-to-wat": "wasm2wat code.wasm --enable-code-metadata --inline-exports --inline-imports --disable-reference-types --generate-names --fold-exprs --output=code.wat",
     "c-to-wat": "pnpm run compile:c-to-wasm && pnpm run compile:wasm-to-wat",
@@ -16,8 +17,10 @@
     "benchmark": "node --stack-size=8192 --max-old-space-size=16384 --import tsx/esm ./benchmark.ts"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-rc.10",
     "http-server": "^14.1.1",
     "monaco-editor": "0.52.2",
-    "tsrs": "0.18.0-ts7.1.0-dev.20260929"
+    "tsrs": "0.18.0-ts7.1.0-dev.20260929",
+    "vite": "8.4.1"
   }
 }
