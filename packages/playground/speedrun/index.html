@@ -43,6 +43,9 @@
     letter-spacing: 0.04em;
   }
   header h1 span { color: var(--accent); }
+  header h1 .byline { color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: normal; }
+  header h1 .byline a { color: inherit; }
+  header h1 .byline img { width: 16px; height: 16px; border-radius: 50%; vertical-align: middle; margin-right: 4px; }
   header p { margin: 0; font-size: 12px; color: var(--muted); }
   main {
     flex: 1;
@@ -607,7 +610,7 @@
 </head>
 <body>
 <header>
-  <h1><span>DOOM</span> IN TYPESCRIPT TYPES — SPEEDRUN EDITOR</h1>
+  <h1><span>DOOM</span> IN TYPESCRIPT TYPES — SPEEDRUN EDITOR <span class="byline">&middot; by <a href="https://github.com/dimitropoulos"><img src="https://github.com/dimitropoulos.png?size=32" alt="" width="16" height="16">@dimitropoulos</a> and <a href="https://github.com/teamchong"><img src="https://github.com/teamchong.png?size=32" alt="" width="16" height="16">@teamchong</a> from <a href="http://youtube.com/@MichiganTypeScript"><img src="https://github.com/MichiganTypeScript.png?size=32" alt="" width="16" height="16">@michigantypescript</a></span></h1>
   <p>Doom compiled to 107 MB of TypeScript types — every frame is rendered live by running the TypeScript type checker in your browser.</p>
 </header>
 <nav class="tabs" role="tablist">
