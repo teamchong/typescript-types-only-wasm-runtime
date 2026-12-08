@@ -17,7 +17,6 @@ printf '%-12s %-13s %-11s %-9s %s\n' CANDIDATE 'units/sec' 'sec/chunk' 'chunks' 
 for c in $(ls candidates); do
   case "$c" in
     tsgo)   BIN=$(ls -d "$REPO"/node_modules/.pnpm/@typescript+typescript-darwin-arm64@*/node_modules/@typescript/typescript-darwin-arm64/lib/tsc 2>/dev/null | head -1) ;;
-    tsc-rs) BIN=$(ls -d candidates/tsc-rs/node_modules/@tsc-rs/*/lib/tsc 2>/dev/null | head -1) ;;
     *)      printf '%-12s %-13s %-11s %-9s %s\n' "$c" blocked - - "no sync-API type printing; cannot drive the game"; continue ;;
   esac
   if [ -z "$BIN" ] || [ ! -x "$BIN" ]; then

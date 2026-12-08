@@ -9,10 +9,10 @@
 # `not assignable to type '"s"'` (suspended). A checker that hits TS2589 at
 # FUEL is retried at lower fuel, bisected, so the row shows the most it holds.
 #
-# Usage: ./cold.sh [fuel=12288]   CHECKERS="ts7 tsrs tsc-rs bun ts6"
+# Usage: ./cold.sh [fuel=12288]   CHECKERS="ts7 tsrs bun ts6"
 set -e
 cd "$(dirname "$0")"
-FUEL=${1:-12288}; CHECKERS=${CHECKERS:-ts7 tsrs tsc-rs bun ts6}
+FUEL=${1:-12288}; CHECKERS=${CHECKERS:-ts7 tsrs bun ts6}
 REPO=$(cd ../.. && pwd); PG=$REPO/packages/playground
 D=$(pwd)/.work/cold; rm -rf "$D"; mkdir -p "$D"
 gzip -dc e1m1.json.gz > "$D/seed.json"
@@ -37,7 +37,6 @@ cmd() { case $1 in
   ts6) echo "node --stack-size=16384 --max-old-space-size=16384 $(bin typescript-6 tsc) -p ." ;;
   ts7) echo "node $(bin typescript tsc) -p ." ;;
   tsrs) echo "$(bin tsrs tsrs) -p ." ;;
-  tsc-rs) echo "$(bin tsc-rs tsc-rs) -p ." ;;
   bun) echo "bun check -p . --no-pretty" ;;
 esac; }
 v() { case $1 in ts6) ver typescript-6 ;; ts7) ver typescript ;; bun) bun --version ;; *) ver "$1" ;; esac; }

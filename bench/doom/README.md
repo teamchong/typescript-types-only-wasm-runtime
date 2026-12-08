@@ -54,7 +54,6 @@ TS7 units/s ÷ its units/s (warm throughput from `./fps.sh`).
 | TS7 `tsgo` | 7.1.0-dev.20261017.1 | 8.5h (switch at frame 171; 200 frames in 8.9h, ~2.7 min/frame) | measured |
 | TS6 `tsc` | 6.0.3 | ~7.5x TS7 (~2.7 days) | estimate, warm ratio below |
 | `tsrs` | 0.16.0-ts7.1.0-dev.20260929 | ~3.7h (TS7 ÷ 2.3) | estimate, warm ratio below |
-| `tsc-rs` | 0.7.0 | ~4.7h (TS7 ÷ 1.8) | estimate, warm ratio below |
 | `bun check` | 1.4.3 | can't run | no API that keeps a program alive between chunks, so no driver; see `./cold.sh` |
 
 ```sh
@@ -65,8 +64,8 @@ SEED=menu-boot.json.gz KEY_SCRIPT=clear.keys.json ./record.sh ts7 1800
 
 `kill.keys.json` is 1999 entries, one per game tic (the driver sets
 `singletics` when a key script is given): start on Hurt Me Plenty, kill the
-monsters on the way, press the exit switch, land on the tally screen. tsrs,
-tsc-rs and TS7 were recorded with it at the same time on one machine, so they
+monsters on the way, press the exit switch, land on the tally screen. tsrs
+and TS7 were recorded alongside other runs on one machine, so they
 shared the CPU: the times are slower than a solo run and only comparable to
 each other.
 
@@ -75,7 +74,7 @@ S=menu-boot.json.gz
 SEED=$S KEY_SCRIPT=kill.keys.json ./record.sh tsrs 0          # 0 = no time limit
 RESUME=1 SEED=$S KEY_SCRIPT=kill.keys.json ./record.sh tsrs 0 # continue after a crash or stop
 KEY_SCRIPT=kill.keys.json ./side-by-side.sh tsrs-kill.mp4 500 tsrs
-KEY_SCRIPT=kill.keys.json ./side-by-side.sh all-kill.mp4 500 "ts7 tsrs tsc-rs"
+KEY_SCRIPT=kill.keys.json ./side-by-side.sh all-kill.mp4 500 "ts7 tsrs"
 ```
 
 500x at 30 images/s shows every frame (one image per 16.7s of run time, and
@@ -92,16 +91,16 @@ no frame took under 25s); `side-by-side.sh` prints how many frames it skipped.
 |20 min of recording, from the same checkpoint|13 chunks, 15 screens|120 chunks, 128 screens||
 |reaches the same screen|at 872s|at 58s|**15x**|
 
-## Warm throughput: TS7 vs tsrs vs tsc-rs
+## Warm throughput: TS7 vs tsrs
 
-`CHECKERS="ts7 tsrs tsc-rs" FUEL=12288 ./fps.sh 3 10`, 2026-10-17:
+`CHECKERS="ts7 tsrs" FUEL=12288 ./fps.sh 3 10`, measured 2026-10-17 with other runs interleaved:
 
-||TS7 (`tsgo`)|`tsrs`|`tsc-rs`|
-|---|---|---|---|
-|version|7.1.0-dev.20261017.1|0.16.0-ts7.1.0-dev.20260929|0.7.0|
-|first chunk|17.3-17.8s|8.0-8.3s|11.1-11.4s|
-|warm throughput, 3 reps, fuel 12288|2257-2344 units/s|5096-5263 units/s|4042-4164 units/s|
-|vs TS7|1x|**~2.3x**|**~1.8x**|
+||TS7 (`tsgo`)|`tsrs`|
+|---|---|---|
+|version|7.1.0-dev.20261017.1|0.16.0-ts7.1.0-dev.20260929|
+|first chunk|17.3-17.8s|8.0-8.3s|
+|warm throughput, 3 reps, fuel 12288|2257-2344 units/s|5096-5263 units/s|
+|vs TS7|1x|**~2.3x**|
 
 `units/s` = wasm instructions executed per second through the type system
 (what `packages/playground/cfg/drive.ts` prints), counted from chunk 2 on, wall
@@ -124,7 +123,7 @@ frames.jsonl) and, with `KEY_SCRIPT` set, the keys held for that frame.
 ```sh
 pnpm install                      # repo root, once
 cd bench/doom
-./cold.sh                         # all five checkers, one chunk cold
+./cold.sh                         # all four checkers, one chunk cold
 ./fps.sh 3 10                     # table: 3 interleaved reps, 10 chunks each
 FUEL=12288 ./fps.sh 3 10          # the row above
 FUEL6=6144 FUEL7=12288 ./fps.sh   # each checker at its own fuel
@@ -184,7 +183,7 @@ roughly how the engine lays out the player in memory. The memory addresses
 were confirmed by probing the running wasm, and the route and every key came
 from the steps above. The native planning scripts are not in the repo.
 
-## All five checkers, one chunk cold
+## All four checkers, one chunk cold
 
 `bun check` has no API that keeps a program alive between chunks, so the
 driver can't play Doom on it. `./cold.sh` compares every checker the one way
@@ -195,14 +194,13 @@ fuel, bisected.
 | TS | version | fuel it holds | cold check |
 |---|---|---|---|
 | `tsrs` | 0.16.0-ts7.1.0-dev.20260929 | 12288 | 3.2s |
-| `tsc-rs` | 0.7.0 | 12288 | 4.2s |
 | `bun check` | 1.4.3 | ~2400 (TS2589 above) | 5.6s |
 | TS7 `tsgo` | 7.1.0-dev.20261017.1 | 12288 | 7.0s |
 | TS6 `tsc` | 6.0.3 | 12288 | 44.0s |
 
 Cold time includes parsing the 67MB module, so it ranks startup plus one
-resolve, not the warm per-chunk speed the driver measures. tsrs and tsc-rs
-also run under the driver (`TS_CHECKER=tsrs|tsc-rs`).
+resolve, not the warm per-chunk speed the driver measures. tsrs also runs
+under the driver (`TS_CHECKER=tsrs`).
 
 ## How TS6 is driven
 

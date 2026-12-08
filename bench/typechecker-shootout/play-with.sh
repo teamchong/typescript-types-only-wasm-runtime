@@ -3,7 +3,6 @@
 #
 #   ./play-with.sh tsgo       # the checker the project ships with
 #   ./play-with.sh tsrs       # Rust port, 1.5x faster per chunk (API blocker, see README)
-#   ./play-with.sh tsc-rs     # Rust port of TS7
 #   ./play-with.sh bun        # bun check  (will fail: no type-printing API)
 #
 # Mechanism: packages/playground/evaluate/ts.ts honours $TSGO_BIN as the
@@ -13,7 +12,7 @@
 # Extra args are passed to the driver, e.g. `./play-with.sh tsgo --max 5`.
 set -e
 cd "$(dirname "$0")"
-C=${1:?usage: ./play-with.sh <tsgo|tsc-rs|bun> [driver args...]}; shift || true
+C=${1:?usage: ./play-with.sh <tsgo|tsrs|bun> [driver args...]}; shift || true
 REPO=$(cd ../.. && pwd)
 
 case "$C" in
@@ -25,8 +24,6 @@ case "$C" in
           SHIM=$(pwd)/candidates/tsrs/api-shim.sh
           printf '#!/bin/sh\nBIN="%s"\nif [ "$1" = "api" ]; then shift; exec "$BIN" --api "$@"; fi\nexec "$BIN" "$@"\n' "$BIN" > "$SHIM"
           chmod +x "$SHIM"; BIN=$SHIM ;;
-  tsc-rs) candidates/tsc-rs/adapter.sh --probe >/dev/null
-          BIN=$(ls -d candidates/tsc-rs/node_modules/@tsc-rs/*/lib/tsc | head -1); BIN=$(cd "$(dirname "$BIN")" && pwd)/tsc ;;
   bun)    echo "bun check cannot drive the game: it is a CLI checker with no API to resolve"
           echo "and print a type, which is how the driver reads results back (README, req. 2)."
           exit 2 ;;

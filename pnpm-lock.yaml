@@ -67,9 +67,6 @@ importers:
       monaco-editor:
         specifier: 0.52.2
         version: 0.52.2
-      tsc-rs:
-        specifier: 0.7.0
-        version: 0.7.0
       tsrs:
         specifier: 0.18.0-ts7.1.0-dev.20260929
         version: 0.18.0-ts7.1.0-dev.20260929
@@ -517,42 +514,6 @@ packages:
 
   '@rollup/rollup-win32-x64-msvc@4.9.5':
     resolution: {integrity: sha512-1q+mykKE3Vot1kaFJIDoUFv5TuW+QQVaf2FmTT9krg86pQrGStOSJJ0Zil7CFagyxDuouTepzt5Y5TVzyajOdQ==}
-    cpu: [x64]
-    os: [win32]
-
-  '@tsc-rs/darwin-arm64@0.7.0':
-    resolution: {integrity: sha512-3execGkNh7DXNZr03dhQP2wqmsjB1Q4OJnTMgKIibjeQMsjNK8HTalJZPIG6PkiXeusXUweHP3+4yJjbi5auNw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@tsc-rs/darwin-x64@0.7.0':
-    resolution: {integrity: sha512-Wi3CNYWgyIOcWTQjihXCFPTul+aTEXVq1og8rO22Cq6/Mz6lKk+9YSXycWOkJql6D0uE0l/S1nMStq4mx7ydpA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [darwin]
-
-  '@tsc-rs/linux-arm64@0.7.0':
-    resolution: {integrity: sha512-sm+xPELgQGKOoFeklJAmIi99Fi3fIUFgGPYQclC/IiVdUTzHtKw6yg6JRNEI74JIaSxGRAGbtmHcVvTkC93ZLw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [linux]
-
-  '@tsc-rs/linux-x64@0.7.0':
-    resolution: {integrity: sha512-gyDPxVNmasL/RMPXzutxhaUqyLlPLTcPhWl5pWCkuZdV0dUfGpR4PG5h1Nht9Db3MMHs9ixzl+uS6Nc5+qA/jg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [linux]
-
-  '@tsc-rs/win32-arm64@0.7.0':
-    resolution: {integrity: sha512-dPLJLH5iXgBzMRiuSGz4awMu8dxOI2iXRN0ZDqs/LolZ1ShbjmgIcH1bwQeObdyFwyen44c6vK8mFIiJELsv4Q==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [win32]
-
-  '@tsc-rs/win32-x64@0.7.0':
-    resolution: {integrity: sha512-n/bJeMWvr0KbBPYVXroe23ia82Q6ZizUBYhgoZvsUasK4RfZ/rsJdIoP1Jpcw0ONXEbC8AKwHVi8BSOiUlSOuw==}
-    engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
 
@@ -1103,11 +1064,6 @@ packages:
       '@swc/wasm':
         optional: true
 
-  tsc-rs@0.7.0:
-    resolution: {integrity: sha512-diVCBljoXLQjvXRkIuamR3QRrmNyqgYDePKA5SFXTSDPSjku2a2JXj/bOxG4DoPUbYkzWl/XFu1689z/46TCaA==}
-    engines: {node: '>=16.20.0'}
-    hasBin: true
-
   tsrs@0.18.0-ts7.1.0-dev.20260929:
     resolution: {integrity: sha512-9T0b4Uam/yMFIK16GUx0fUrJqYZnJ/gvSmV9JB8NTyDePvwCI45WFWxyEV/UMV3KfdNRJG/PBsm3fSIB9WmWsA==}
     engines: {node: '>=16.20.0'}
@@ -1464,24 +1420,6 @@ snapshots:
     optional: true
 
   '@rollup/rollup-win32-x64-msvc@4.9.5':
-    optional: true
-
-  '@tsc-rs/darwin-arm64@0.7.0':
-    optional: true
-
-  '@tsc-rs/darwin-x64@0.7.0':
-    optional: true
-
-  '@tsc-rs/linux-arm64@0.7.0':
-    optional: true
-
-  '@tsc-rs/linux-x64@0.7.0':
-    optional: true
-
-  '@tsc-rs/win32-arm64@0.7.0':
-    optional: true
-
-  '@tsc-rs/win32-x64@0.7.0':
     optional: true
 
   '@tsconfig/node10@1.0.9': {}
@@ -1985,15 +1923,6 @@ snapshots:
       typescript: 7.1.1-rc
       v8-compile-cache-lib: 3.0.1
       yn: 3.1.1
-
-  tsc-rs@0.7.0:
-    optionalDependencies:
-      '@tsc-rs/darwin-arm64': 0.7.0
-      '@tsc-rs/darwin-x64': 0.7.0
-      '@tsc-rs/linux-arm64': 0.7.0
-      '@tsc-rs/linux-x64': 0.7.0
-      '@tsc-rs/win32-arm64': 0.7.0
-      '@tsc-rs/win32-x64': 0.7.0
 
   tsrs@0.18.0-ts7.1.0-dev.20260929:
     optionalDependencies:

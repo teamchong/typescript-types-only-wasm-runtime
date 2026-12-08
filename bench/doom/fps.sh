@@ -7,7 +7,7 @@
 # warm units/s = wasm instructions per second from chunk 2 on.
 #
 # Usage: ./fps.sh [reps=3] [chunks=8]
-#   CHECKERS="ts7 ts6"   any of ts6 ts7 tsrs tsc-rs
+#   CHECKERS="ts7 ts6"   any of ts6 ts7 tsrs
 #   FUEL=24576           fuel for every checker (driver default)
 #   FUEL6=... FUEL7=...  per-checker override, for "each at its best fuel"
 #   SEED=e1m1.json.gz    in game on E1M1, Doom's default view size
@@ -46,7 +46,7 @@ PY
 
 fuel() { case $1 in ts6) echo "$FUEL6" ;; ts7) echo "$FUEL7" ;; *) echo "$FUEL" ;; esac; }
 v() { (cd "$PG" && node -p "require('$1/package.json').version"); }
-echo "reps=$REPS chunks=$N module=$MODULE  ts6=$(v typescript-6) ts7=$(v typescript) tsrs=$(v tsrs) tsc-rs=$(v tsc-rs)"
+echo "reps=$REPS chunks=$N module=$MODULE  ts6=$(v typescript-6) ts7=$(v typescript) tsrs=$(v tsrs)"
 printf '%-6s %6s %8s %10s %10s %8s\n' TS fuel chunk1_s warm_s/chk warm_u/s total_s
 [ -n "$ONLY" ] && CHECKERS=$ONLY
 for r in $(seq 1 "$REPS"); do

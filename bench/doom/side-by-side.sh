@@ -20,18 +20,18 @@ set -e
 cd "$(dirname "$0")"
 OUT=${1:-ts7.mp4}; SPEED=${2:-10}; CHECKERS=${3:-ts7}; W=$(pwd)/.work
 TS6V=$(node -p 'require("typescript-6/package.json").version')
-# major.minor only: the 7.1 build is a dev snapshot, but it is shown as 7.1
+# Show the TS7 major.minor version.
 TS7V=$(node -p 'require("typescript/package.json").version.split(".").slice(0, 2).join(".")')
 rm -rf "$W/sbs"; mkdir -p "$W/sbs"
-# tsrs and tsc-rs are playground dependencies, not root ones
+# tsrs is a playground dependency, not a root one.
 V() { node -p "require(require.resolve('$1/package.json', { paths: ['../../packages/playground'] })).version"; }
 python3 - "$W" "$SPEED" "TS6 $TS6V (tsc, JS)" "TS7 $TS7V (tsgo)" "$CHECKERS" "$KEY_SCRIPT" \
-  "tsrs $(V tsrs)" "tsc-rs $(V tsc-rs)" <<'PY'
+  "tsrs $(V tsrs)" <<'PY'
 import json, math, sys, datetime as dt
 from PIL import Image, ImageDraw, ImageFont
 
 w, speed = sys.argv[1], float(sys.argv[2])
-names = {"ts6": sys.argv[3], "ts7": sys.argv[4], "tsrs": sys.argv[7], "tsc-rs": sys.argv[8]}
+names = {"ts6": sys.argv[3], "ts7": sys.argv[4], "tsrs": sys.argv[7]}
 checkers = sys.argv[5].split()
 keys = json.load(open(sys.argv[6])) if sys.argv[6] else None
 ARROWS = {"ArrowUp": "up", "ArrowDown": "down", "ArrowLeft": "left", "ArrowRight": "right",

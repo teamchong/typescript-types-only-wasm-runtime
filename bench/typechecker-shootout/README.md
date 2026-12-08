@@ -1,4 +1,4 @@
-# Type checker shootout: tsrs vs bun check vs tsc-rs vs tsgo vs TypeRunner
+# Type checker shootout: tsrs vs bun check vs tsgo vs TypeRunner
 
 Which TypeScript checker runs doom-in-types fastest? Everything here is
 runnable, built from each project's **git HEAD**, so you can reproduce the
@@ -19,7 +19,6 @@ checkers must agree or one of them is wrong.** Best of 2-3 cold runs.
 |---|---|---|---|---|---|
 | **tsrs** (git fcb9803) | **0.66s** | **0.62s** | **0.65s** | `s` | **1.5x faster** |
 | **tsgo** (git 89d5d5b2) | 1.02s | 1.01s | 0.98s | `s` | baseline |
-| **tsc-rs** (npm 0.1.0) | 2.68s | 3.39s | 9.50s | `s` | 2.6x-9.7x slower |
 | **bun check** (canary 1.4.3) | 7.06s | 7.53s **TS2589** | 7.74s **TS2589** | — | 7x slower, and gives up |
 | **TypeRunner** | — | — | — | — | incompatible |
 
@@ -35,7 +34,6 @@ output is not an option: diagnostics truncate.
 |---|---|---|---|
 | **tsgo** | **yes** | **5033 units/s** at fuel 24576, warm session | — |
 | **tsrs** | no | would be ~1.5x tsgo if fixed | panics in its fs-callback deserializer (below) |
-| **tsc-rs** | API repro passes (npm 0.7.0) | not yet measured on the game | was `snapshot 0 not found` on npm 0.1.0 |
 | **bun check** | no | n/a | no API to resolve and print a type; CLI diagnostics only |
 | **TypeRunner** | no | n/a | see `candidates/typerunner/BUILD-NOTES.txt` |
 
@@ -84,13 +82,13 @@ node repro-api.mjs [checker-bin]    # the minimal API requirement
 ```
 
 Candidates build themselves from git on first run and cache in their own folder:
-tsrs and tsc-rs need `cargo`, tsgo needs `go`. `bun check` uses the canary
+tsrs needs `cargo`, tsgo needs `go`. `bun check` uses the canary
 release, which is built from `main` (building Bun from source needs Zig + a
 WebKit checkout and takes hours). Nothing here touches your save game.
 
 ## Language-feature gate
 
-Run before any timing: the features doom's emitted module depends on. All four
+Run before any timing: the features doom's emitted module depends on. All three
 working checkers pass; this exists to catch a checker that looks fast because it
 skipped the computation.
 
@@ -98,7 +96,6 @@ skipped the computation.
 |---|---|---|---|---|
 | tsrs | PASS | PASS | PASS | PASS |
 | tsgo | PASS | PASS | PASS | PASS |
-| tsc-rs | PASS | PASS | PASS | PASS |
 | bun check | PASS | PASS | PASS | PASS |
 | TypeRunner | n/a | n/a | n/a | n/a |
 
@@ -119,8 +116,6 @@ success message "No type errors found :)" contains the substring "error".
 
 - **tsrs** = `github.com/maschwenk/tsrs`, npm `@maschwenk/tsrs`. "Rust port of
   the TypeScript 7 type checker." Active (pushed daily), so build from git.
-- **tsc-rs** = `github.com/pingdotgg/ts-rust`, npm `tsc-rs`. A *different* Rust
-  port of TS7.
 - **bun check** exists only in **canary** (>=1.4.3). Stable 1.4.2 has no `check`
   subcommand.
 - **tsgo** = `github.com/microsoft/typescript-go` (archived Sept 2026; TS7 work

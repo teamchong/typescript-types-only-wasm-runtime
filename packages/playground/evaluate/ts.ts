@@ -24,12 +24,11 @@ import { consoleLog, finalizeProgram, fsWorker, gaspForBreath, getCurrent, preBr
 
 // TS_CHECKER picks the native checker. Each speaks its own revision of tsgo's
 // --api protocol and its AST encoding, so each comes with the client built for
-// it: tsrs and tsc-rs ship a fork of `typescript/sync` under `unstable/`, which
-// spawns the binary it was published with. tsrs behind TS7's client finds the
+// it: tsrs ships a fork of `typescript/sync` under `unstable/`, which spawns
+// the binary it was published with. tsrs behind TS7's client finds the
 // source file but decodes it with no `statements`.
 const clients: Record<string, { sdk: string }> = {
   "ts7": { sdk: "typescript" },
-  "tsc-rs": { sdk: "tsc-rs/unstable" },
   "tsrs": { sdk: "tsrs/unstable" },
 };
 const client = clients[process.env.TS_CHECKER ?? "ts7"] ?? clients.ts7;
